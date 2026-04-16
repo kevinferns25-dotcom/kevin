@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Football Shoes Store</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #ffffff;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #000000;
+            font-size: 24px;
+            margin-bottom: 40px;
+            margin-top: 20px;
+        }
+
+        /* Container for Products and Cart */
+        .main-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto 50px auto;
+        }
+
+        /* Products Grid */
+        .products-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        /* Generic Card Styling */
+        .card {
+            border: 1px solid #e0e0e0;
+            background-color: #ffffff;
+            padding: 20px;
+            width: 220px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card h3 {
+            font-size: 16px;
+            margin: 0 0 15px 0;
+            color: #000;
+        }
+
+        .card p {
+            font-size: 14px;
+            font-weight: bold;
+            margin: 0 0 20px 0;
+        }
+
+        /* Green Buttons */
+        .btn-green {
+            background-color: #008000;
+            color: #ffffff;
+            border: none;
+            padding: 8px 16px;
+            font-size: 12px;
+            cursor: pointer;
+            margin-top: auto;
+            align-self: center;
+            transition: background-color 0.2s;
+        }
+
+        .btn-green:hover {
+            background-color: #006400;
+        }
+
+        /* Shopping Cart Specific */
+        .cart-card {
+            width: 250px;
+        }
+
+        .cart-card ul {
+            text-align: left;
+            font-size: 13px;
+            padding-left: 20px;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        /* Payment Gateway Specific */
+        .payment-container {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 40px;
+            display: none; /* Hidden until Buy Now is clicked */
+        }
+
+        .payment-box {
+            border: 2px solid #333;
+            background-color: #f2f2f2;
+            padding: 30px;
+            width: 380px;
+            text-align: center;
+        }
+
+        .payment-box h3 {
+            font-size: 16px;
+            margin-top: 0;
+        }
+
+        .payment-box input {
+            width: 60%;
+            padding: 6px;
+            margin: 15px 0;
+            border: 1px solid #ccc;
+        }
+
+        .payment-buttons {
+            margin-bottom: 20px;
+        }
+
+        .payment-buttons .btn-green {
+            margin: 0 2px;
+            padding: 8px 20px;
+        }
+
+        .helper-text {
+            font-size: 12px;
+            color: #555;
+            line-height: 1.6;
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Premium Football Kicks Store</h1>
+
+    <div class="main-container">
+        
+        <div class="products-grid">
+            <div class="card">
+                <h3>Nike Mercurial Superfly 10 Elite</h3>
+                <p>₹23795</p>
+                <button class="btn-green" onclick="addToCart('Nike Mercurial', 23795)">Add to Cart</button>
+            </div>
+
+            <div class="card">
+                <h3>Adidas Predator Elite</h3>
+                <p>₹27999</p>
+                <button class="btn-green" onclick="addToCart('Adidas Predator', 27999)">Add to Cart</button>
+            </div>
+
+            <div class="card">
+                <h3>Puma Future 7 Ultimate</h3>
+                <p>₹19999</p>
+                <button class="btn-green" onclick="addToCart('Puma Future 7', 19999)">Add to Cart</button>
+            </div>
+
+            <div class="card">
+                <h3>Nike Tiempo Legend 10 Pro</h3>
+                <p>₹14995</p>
+                <button class="btn-green" onclick="addToCart('Nike Tiempo', 14995)">Add to Cart</button>
+            </div>
+        </div>
+
+        <div class="card cart-card">
+            <h3>Shopping Cart</h3>
+            <ul id="cart-items">
+                </ul>
+            <p><strong id="cart-total">Total: ₹0</strong></p>
+            <button class="btn-green" onclick="showPayment()">Buy Now</button>
+        </div>
+
+    </div>
+
+    <div class="payment-container" id="payment-section">
+        <div class="payment-box">
+            <h3>Dummy Payment Gateway</h3>
+            <p><strong id="payment-total-display">Total Amount: ₹0</strong></p>
+            
+            <input type="text" id="card-number" placeholder="Enter Card Number">
+            
+            <div class="payment-buttons">
+                <button class="btn-green" onclick="processPayment()">Pay</button>
+                <button class="btn-green" onclick="cancelPayment()">Cancel</button>
+            </div>
+            
+            <p class="helper-text">
+                Use 1111 1111 1111 1111 &rarr; Success<br>
+                Use 2222 2222 2222 2222 &rarr; Failed
+            </p>
+        </div>
+    </div>
+
+    <script>
+        let currentTotal = 0;
+
+        // Function to add items to the cart
+        function addToCart(itemName, itemPrice) {
+            const cartList = document.getElementById('cart-items');
+            
+            // Create a new list item
+            const newItem = document.createElement('li');
+            newItem.textContent = `${itemName} - ₹${itemPrice}`;
+            cartList.appendChild(newItem);
+
+            // Update Total
+            currentTotal += itemPrice;
+            document.getElementById('cart-total').textContent = `Total: ₹${currentTotal}`;
+            document.getElementById('payment-total-display').textContent = `Total Amount: ₹${currentTotal}`;
+        }
+
+        // Function to show the payment box
+        function showPayment() {
+            if(currentTotal === 0) {
+                alert("Your cart is empty! Please add items first.");
+                return;
+            }
+            document.getElementById('payment-section').style.display = 'flex';
+        }
+
+        // Function to hide the payment box
+        function cancelPayment() {
+            document.getElementById('payment-section').style.display = 'none';
+            document.getElementById('card-number').value = ''; // clear input
+        }
+
+        // Function to simulate payment processing
+        function processPayment() {
+            const cardValue = document.getElementById('card-number').value.replace(/\s+/g, ''); // removes spaces
+            
+            if (cardValue === '1111111111111111') {
+                alert("Payment Successful! Thank you for your order.");
+                // Reset cart after success
+                document.getElementById('cart-items').innerHTML = '';
+                currentTotal = 0;
+                document.getElementById('cart-total').textContent = `Total: ₹0`;
+                cancelPayment();
+            } else if (cardValue === '2222222222222222') {
+                alert("Payment Failed. Card declined.");
+            } else {
+                alert("Invalid card number. Please try the test numbers provided.");
+            }
+        }
+    </script>
+</body>
+</html>
